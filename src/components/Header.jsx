@@ -1,12 +1,19 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import logo from '../assets/logo.jpg'
 
 const Header = () => {
   const navigate = useNavigate()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const navigateFromMenu = (path) => {
+    setMenuOpen(false)
+    navigate(path)
+  }
 
   return (
     <header className="spectrum-header">
-      <div className="spectrum-header__shell">
+      <div className={`spectrum-header__shell ${menuOpen ? 'is-menu-open' : ''}`}>
 
         {/* Logo */}
         <button
@@ -26,6 +33,18 @@ const Header = () => {
           <button type="button" onClick={() => navigate('/')}>Contact</button>
         </nav>
 
+        <button
+          type="button"
+          className="spectrum-header__menu"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
         {/* CTA */}
         <button
           type="button"
@@ -39,6 +58,13 @@ const Header = () => {
           <span>Login</span>
         </button>
       </div>
+
+      <nav className={`spectrum-header__mobile-menu ${menuOpen ? 'is-open' : ''}`} aria-label="Mobile navigation">
+        <button type="button" onClick={() => navigateFromMenu('/')} className="is-active">Home</button>
+        <button type="button" onClick={() => navigateFromMenu('/search')}>Explore</button>
+        <button type="button" onClick={() => navigateFromMenu('/')}>About</button>
+        <button type="button" onClick={() => navigateFromMenu('/')}>Contact</button>
+      </nav>
     </header>
   )
 }
