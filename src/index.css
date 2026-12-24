@@ -1311,7 +1311,7 @@ body {
 
 .spectrum-header {
   position: fixed;
-  top: 22px;
+  top: 24px;
   left: 0;
   right: 0;
   z-index: 50;
@@ -1321,14 +1321,14 @@ body {
 
 .spectrum-header__shell {
   position: relative;
-  width: min(1120px, calc(100% - 48px));
-  height: 112px;
+  width: min(1280px, calc(100% - 48px));
+  height: 86px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: 112px 1fr auto;
+  grid-template-columns: 68px 1fr auto;
   align-items: center;
-  gap: 20px;
-  padding: 2px 18px 2px 14px;
+  gap: 24px;
+  padding: 8px 15px 8px 9px;
   border: 1px solid transparent;
   border-radius: 999px;
   background:
@@ -1353,8 +1353,9 @@ body {
 }
 
 .spectrum-header__logo {
-  width: 108px;
-  height: 108px;
+  position: relative;
+  width: 68px;
+  height: 68px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -1364,16 +1365,29 @@ body {
   cursor: pointer;
 }
 
+.spectrum-header__logo::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  right: -24px;
+  bottom: 18%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 1px 0 0 rgba(0, 0, 0, 0.22);
+}
+
 .spectrum-header__logo img {
-  width: 108px;
-  height: 108px;
+  width: 68px;
+  height: 68px;
   display: block;
-  border: 2px solid rgba(255, 255, 255, 0.82);
   border-radius: 50%;
   object-fit: cover;
+  image-rendering: auto;
+  filter: contrast(1.04) saturate(1.08);
   box-shadow:
-    0 0 0 3px rgba(255, 117, 24, 0.10),
-    0 8px 22px rgba(255, 117, 24, 0.16);
+    0 0 0 2px rgba(255, 117, 24, 0.16),
+    0 0 16px rgba(255, 117, 24, 0.18),
+    0 6px 18px rgba(233, 30, 140, 0.12);
   transition: 0.28s ease;
 }
 
@@ -1386,19 +1400,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 3.2vw, 44px);
-  height: 58px;
+  gap: clamp(18px, 3.1vw, 42px);
+  height: 48px;
   align-self: center;
 }
 
 .spectrum-header__nav button {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   transition: 0.28s ease;
   cursor: pointer;
@@ -1409,20 +1423,21 @@ body {
 }
 
 .spectrum-header__nav button.is-active {
-  min-width: 116px;
+  min-width: 104px;
   border-color: rgba(255, 117, 24, 0.92);
   background:
-    linear-gradient(145deg, rgba(255, 117, 24, 0.16), rgba(233, 30, 140, 0.07)),
+    linear-gradient(145deg, rgba(255, 117, 24, 0.24), rgba(233, 30, 140, 0.12)),
     rgba(24, 20, 42, 0.72);
   color: #fff;
   box-shadow:
-    0 0 22px rgba(255, 117, 24, 0.14),
+    0 0 22px rgba(255, 117, 24, 0.18),
+    inset 0 0 0 1px rgba(255, 165, 95, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.055);
 }
 
 .spectrum-header__login {
-  min-width: 150px;
-  height: 58px;
+  min-width: 126px;
+  height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1462,16 +1477,22 @@ body {
 
   .spectrum-header__shell {
     width: 100%;
-    height: 96px;
-    grid-template-columns: 104px 1fr 48px;
+    height: 76px;
+    grid-template-columns: 64px 1fr 48px;
     gap: 8px;
-    padding: 8px 8px 8px 10px;
+    padding: 6px 8px 6px 6px;
   }
 
   .spectrum-header__logo,
   .spectrum-header__logo img {
-    width: 104px;
-    height: 104px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .spectrum-header__logo::after {
+    top: 20%;
+    right: -8px;
+    bottom: 20%;
   }
 
   .spectrum-header__nav {
@@ -1524,7 +1545,7 @@ body {
 
   .spectrum-header__mobile-menu {
     position: absolute;
-    top: 118px;
+    top: 98px;
     left: 12px;
     right: 12px;
     display: grid;
